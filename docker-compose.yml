@@ -1,0 +1,32 @@
+networks:
+  web:
+    name: web
+
+services:
+  react:
+    build:
+      context: ./react 
+      dockerfile: Dockerfile
+    container_name: react_vision
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+      # - VITE_API_URL=http://localhost:3000 for example node on backend
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: ./package.json
+          target: /app/package.json
+        - action: rebuild
+          path: ./vite.config.ts
+          target: /app/vite.config.ts
+    networks: [web]
+
+volumes:
+  db_data:
